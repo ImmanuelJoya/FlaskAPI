@@ -44,8 +44,6 @@ def get_destinations():
 def get_destination(destination_id):
     destination = Destination.query.get(destination_id)
     if destination:
-        # Corrected error: removed incorrect list comprehension and undefined 'destinations'
-        # Now returns the single destination's dictionary
         return jsonify(destination.to_dict())
     else:
         return jsonify({"error": "Destination not found"}), 404
